@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flores Amarillas 🌼🩵</title>
+<style>
+  body {
+    margin:0;
+    font-family:'Georgia', serif;
+    background: linear-gradient(to bottom, #FFF9E6, #FFFBF0);
+    overflow:hidden;
+  }
+  .btn {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background: linear-gradient(90deg,#FFD500,#FFC85A);
+    border:none;
+    padding:16px 28px;
+    border-radius:18px;
+    font-weight:bold;
+    font-size:1.2rem;
+    cursor:pointer;
+    box-shadow:0 6px 16px rgba(255,181,0,0.3);
+    transition:0.3s;
+    z-index:10;
+  }
+  .btn:hover {transform:scale(1.05);}
+  .card {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0.9);
+    background:#fffefb;
+    padding:40px 50px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+    opacity:0;
+    transition: opacity 1.5s ease, transform 1.5s ease;
+    z-index:10;
+  }
+  .card.show {
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1);
+  }
+  h1 {color:#E0A800; margin-bottom:15px;}
+  p {line-height:1.6; font-size:1.15rem;}
+  .firma {margin-top:20px; font-style:italic; font-size:1.3rem; color:#E09B00;}
+  .heartbeat {
+    font-size:1.8rem;
+    font-weight:bold;
+    color:#00BFFF;
+    position:relative;
+    display:inline-block;
+    animation: heartbeat 1.5s infinite;
+  }
+  @keyframes heartbeat {
+    0%,100%{transform:scale(1);}
+    25%{transform:scale(1.2);}
+    50%{transform:scale(0.95);}
+    75%{transform:scale(1.15);}
+  }
+  .heartbeat::after, .heartbeat::before {
+    content:"✨";
+    position:absolute;
+    font-size:1.4rem;
+    animation:sparkle 2s infinite;
+  }
+  .heartbeat::after {top:-20px; right:-20px;}
+  .heartbeat::before {bottom:-20px; left:-20px; animation-delay:1s;}
+  @keyframes sparkle {
+    0%,100%{opacity:0; transform:scale(0.5) rotate(0deg);}
+    50%{opacity:1; transform:scale(1.2) rotate(180deg);}
+  }
+  .petal {
+    position:fixed;
+    top:-50px;
+    background:url('https://i.ibb.co/vvW9mNC/yellow-flower.png') no-repeat center/contain;
+    opacity:0.9;
+    pointer-events:none;
+    z-index:1;
+  }
+</style>
+</head>
+<body>
+
+<button class="btn" id="revealBtn">Abrir tu regalo 💛</button>
+
+<div class="card" id="card">
+  <h1>Feliz Día de las Flores Amarillas 🌼</h1>
+  <p>
+    Amor mío sé que hoy 21 de septiembre se acostumbra regalar flores amarillas y no quiero que pienses que se me olvidó contigo jamás pasaría eso solo que aún no he podido comprarlas pero tranquila porque igual voy a hacerlo más tarde quiero que sepas que lo especial no es el momento exacto sino el detalle y el cariño con el que lo hago y créeme que cada flor que te regale será un reflejo de lo mucho que te amo y de lo feliz que me hace tenerte en mi vida 🌼💛
+  </p>
+  <div class="firma">
+    Con todo mi amor,<br>
+    Tu esposito 🩵<br>
+    <span class="heartbeat">Te amo muxhooo 🩵</span>
+  </div>
+</div>
+
+<audio id="bgmusic" autoplay loop>
+  <source src="cosas-intro.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const btn=document.getElementById('revealBtn');
+const card=document.getElementById('card');
+const music=document.getElementById('bgmusic');
+
+btn.addEventListener('click', ()=>{
+  btn.style.display='none';
+  card.classList.add('show');
+  music.play().catch(()=>{});
+  createPetals();
+});
+
+// Función para crear lluvia de flores realista
+function createPetals(){
+  setInterval(()=>{
+    const petal=document.createElement('div');
+    petal.className='petal';
+    
+    // Tamaño y posición aleatoria
+    const size=15+Math.random()*25;
+    petal.style.width=size+'px';
+    petal.style.height=size+'px';
+    petal.style.left=Math.random()*100+'vw';
+    
+    const duration=4+Math.random()*6;
+    const amplitude=10+Math.random()*40;
+    
+    // Animación con oscilación suave
+    petal.animate([
+      { transform:`translate(0,0) rotate(0deg)` },
+      { transform:`translate(${Math.random()>0.5?amplitude:-amplitude}px, 110vh) rotate(${360+Math.random()*180}deg)` }
+    ], {
+      duration:duration*1000,
+      easing:'linear'
+    });
+    
+    document.body.appendChild(petal);
+    setTimeout(()=>petal.remove(), duration*1000);
+  },150); // cada 0.15 segundos aparece una flor
+}
+</script>
+
+</body>
+</html>
